@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatVibe - Connect Instantly</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing-body">
+    <!-- Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-comments"></i></div>
+                <span>ChatVibe</span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="landing-main">
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>Real-Time Communication Platform</span>
+                </div>
+                <h1 class="hero-title">Connect instantly with <span class="gradient-text">ChatVibe</span></h1>
+                <p class="hero-subtitle">
+                    Experience seamless, secure, and beautiful real-time conversations. 
+                    Edit, delete, and send messages on a modern interface tailored for you.
+                </p>
+                <div class="hero-buttons">
+                    <a href="register.html" class="btn btn-primary btn-lg">
+                        <span>Get Started Free</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="login.html" class="btn btn-outline btn-lg">
+                        <span>Sign In</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card chat-preview-card">
+                    <div class="preview-header">
+                        <div class="user-info-mini">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=rahul" alt="Rahul" class="avatar-mini">
+                            <div>
+                                <h4>Rahul Sharma</h4>
+                                <span class="status-online"><i class="fa-solid fa-circle"></i> Online</span>
+                            </div>
+                        </div>
+                        <div class="preview-actions">
+                            <i class="fa-solid fa-phone"></i>
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                    </div>
+                    <div class="preview-messages">
+                        <div class="msg-bubble received">
+                            <p>Hey there! Did you check out the new chat application?</p>
+                            <span class="msg-time">10:30 AM</span>
+                        </div>
+                        <div class="msg-bubble sent">
+                            <p>Yes, Sneha! The design is absolutely stunning! 🚀</p>
+                            <span class="msg-time">10:31 AM</span>
+                        </div>
+                        <div class="msg-bubble received">
+                            <p>It supports instant editing, deleting, typing indicators, and dark mode! 😍</p>
+                            <span class="msg-time">10:32 AM</span>
+                        </div>
+                        <div class="typing-preview">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 ChatVibe. Designed for Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Script to handle Theme Toggle for Landing Page -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeToggleBtn.querySelector('i');
+        
+        // Load initial theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        }
+    </script>
+</body>
+</html>

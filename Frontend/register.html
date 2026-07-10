@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatVibe - Create Account</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+    <!-- Background elements -->
+    <div class="auth-bg-glow glow-1"></div>
+    <div class="auth-bg-glow glow-2"></div>
+
+    <header class="auth-header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-comments"></i></div>
+            <span>ChatVibe</span>
+        </a>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+
+    <main class="auth-container">
+        <div class="glass-card auth-card">
+            <div class="auth-card-header">
+                <h2>Join ChatVibe</h2>
+                <p>Sign up now to start chatting in real time.</p>
+            </div>
+            
+            <form id="register-form" class="auth-form">
+                <!-- Alert box for errors -->
+                <div id="error-alert" class="alert alert-danger d-none">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span class="alert-message"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="full_name"><i class="fa-regular fa-user"></i> Full Name</label>
+                    <input type="text" id="full_name" required placeholder="e.g. Rahul Sharma">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username"><i class="fa-solid fa-at"></i> Username</label>
+                        <input type="text" id="username" required placeholder="e.g. rahul">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fa-regular fa-envelope"></i> Email</label>
+                        <input type="email" id="email" required placeholder="rahul@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-key"></i> Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" required placeholder="••••••••">
+                        <button type="button" id="toggle-password" class="btn-input-icon">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Avatar Selection (Bonus Feature: User Profile Image) -->
+                <div class="form-group">
+                    <label class="avatar-label"><i class="fa-regular fa-image"></i> Select Profile Avatar</label>
+                    <div class="avatar-picker">
+                        <!-- DiceBear Avatars options -->
+                        <div class="avatar-option active" data-seed="rahul">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=rahul" alt="Avatar 1">
+                        </div>
+                        <div class="avatar-option" data-seed="sneha">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=sneha" alt="Avatar 2">
+                        </div>
+                        <div class="avatar-option" data-seed="felix">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=felix" alt="Avatar 3">
+                        </div>
+                        <div class="avatar-option" data-seed="simba">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=simba" alt="Avatar 4">
+                        </div>
+                        <div class="avatar-option" data-seed="bella">
+                            <img src="https://api.dicebear.com/7.x/bottts/svg?seed=bella" alt="Avatar 5">
+                        </div>
+                    </div>
+                    <input type="hidden" id="profile_image" value="https://api.dicebear.com/7.x/bottts/svg?seed=rahul">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Create Account</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="auth-card-footer">
+                <p>Already have an account? <a href="login.html" class="auth-link">Sign In</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Init theme toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeToggleBtn.querySelector('i');
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        }
+
+        // Toggle password visibility
+        const togglePasswordBtn = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePasswordBtn.querySelector('i').className = type === 'password' ? 'fa-regular fa-eye' : 'fa-regular fa-eye-slash';
+        });
+
+        // Interactive avatar picker
+        const avatarOptions = document.querySelectorAll('.avatar-option');
+        const profileImageInput = document.getElementById('profile_image');
+        avatarOptions.forEach(opt => {
+            opt.addEventListener('click', () => {
+                avatarOptions.forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+                const seed = opt.getAttribute('data-seed');
+                profileImageInput.value = `https://api.dicebear.com/7.x/bottts/svg?seed=${seed}`;
+            });
+        });
+    </script>
+</body>
+</html>

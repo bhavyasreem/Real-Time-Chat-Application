@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatVibe - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-comments"></i></div>
+                    <span>ChatVibe</span>
+                </a>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn-icon" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="logout-btn" class="btn-icon btn-logout" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logged-in User Profile Card -->
+            <div class="profile-card" id="current-user-card">
+                <img id="current-user-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=placeholder" alt="My Profile">
+                <div class="profile-info">
+                    <h3 id="current-user-name">Loading...</h3>
+                    <span id="current-user-username">@loading</span>
+                </div>
+            </div>
+
+            <!-- Search Users (Bonus Feature: Search Users) -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="user-search" placeholder="Search users...">
+            </div>
+
+            <!-- User List Section -->
+            <div class="user-list-section">
+                <h4>Conversations</h4>
+                <div class="users-list" id="users-list-container">
+                    <!-- Dynamic users loaded here -->
+                    <div class="loading-state">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Loading users...
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- No active chat placeholder -->
+            <div class="empty-chat-state" id="empty-chat-placeholder">
+                <div class="empty-icon"><i class="fa-regular fa-comment-dots"></i></div>
+                <h2>Start a Conversation</h2>
+                <p>Select a user from the sidebar to start exchanging real-time messages.</p>
+            </div>
+
+            <!-- Active Chat Interface -->
+            <div class="chat-container d-none" id="active-chat-container">
+                <!-- Chat Header -->
+                <header class="chat-header">
+                    <div class="active-user-info">
+                        <img id="active-chat-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=placeholder" alt="Active Chat User">
+                        <div>
+                            <h3 id="active-chat-name">User Name</h3>
+                            <span id="active-chat-status" class="status-offline">
+                                <i class="fa-solid fa-circle"></i> Offline
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="btn-icon" title="Clear Chat History (Simulated)"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                </header>
+
+                <!-- Chat History / Message Log -->
+                <div class="message-log" id="message-log-container">
+                    <!-- Dynamic messages here -->
+                </div>
+
+                <!-- Typing Indicator Display (Bonus Feature) -->
+                <div class="typing-indicator-container d-none" id="typing-indicator">
+                    <div class="typing-bubble">
+                        <span id="typing-text">sneha is typing</span>
+                        <div class="typing-dots">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input controls -->
+                <div class="chat-input-bar">
+                    <!-- Emoji Picker Button & Drawer (Bonus Feature) -->
+                    <div class="emoji-container">
+                        <button id="emoji-picker-btn" class="btn-icon" title="Insert Emoji">
+                            <i class="fa-regular fa-face-smile"></i>
+                        </button>
+                        <div class="emoji-drawer d-none" id="emoji-drawer">
+                            <span class="emoji-item">😀</span>
+                            <span class="emoji-item">😂</span>
+                            <span class="emoji-item">🤣</span>
+                            <span class="emoji-item">😊</span>
+                            <span class="emoji-item">😍</span>
+                            <span class="emoji-item">👍</span>
+                            <span class="emoji-item">🔥</span>
+                            <span class="emoji-item">🎉</span>
+                            <span class="emoji-item">🚀</span>
+                            <span class="emoji-item">❤️</span>
+                            <span class="emoji-item">✨</span>
+                            <span class="emoji-item">🤔</span>
+                            <span class="emoji-item">👏</span>
+                            <span class="emoji-item">👋</span>
+                            <span class="emoji-item">💻</span>
+                            <span class="emoji-item">😎</span>
+                        </div>
+                    </div>
+
+                    <!-- Message text input -->
+                    <form id="chat-form" class="chat-form">
+                        <input type="text" id="message-input" autocomplete="off" placeholder="Type a message...">
+                        
+                        <!-- Toggleable Send / Update buttons -->
+                        <div class="form-actions">
+                            <!-- Standard Send -->
+                            <button type="submit" id="send-btn" class="btn-send btn btn-primary">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                            <!-- Editing / Update Controls -->
+                            <button type="button" id="update-btn" class="btn-update btn btn-success d-none" title="Save Edit">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                            <button type="button" id="cancel-edit-btn" class="btn-cancel btn btn-secondary d-none" title="Cancel Edit">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit/Delete overlay notifications or details can go here -->
+    <div id="toast" class="toast d-none"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Set up the dashboard UI elements
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeToggleBtn.querySelector('i');
+        
+        // Load initial theme
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fa-solid fa-sun';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon';
+            }
+        }
+    </script>
+</body>
+</html>
