@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Real-Time Chat Application (ChatVibe)
 
 ChatVibe is a responsive, modern, real-time communication platform built with a Python Django REST API backend, MongoDB Atlas database (using PyMongo), and Vanilla HTML5/CSS3/JavaScript frontend utilizing the Fetch API for full asynchronous CRUD communications.
@@ -142,3 +143,6 @@ You can execute the automated test suite provided in the workspace to verify all
 python C:\Users\USER\.gemini\antigravity-ide\brain\f55a2e30-a681-48f1-b2e6-b64fea47a051\scratch\verify_apis.py
 ```
 This script validates registration sequence, login hooks, message exchanges, edits, typing statuses, deletes, and logout updates.
+=======
+# Real-Time-Chat-Application
+>>>>>>> 37e7e4de89ef345d91ca30f36c6e5ea20ce04c6d
