@@ -2,7 +2,7 @@ from pymongo import MongoClient
 import datetime
 
 # Connection string
-MONGO_URI = "mongodb+srv://ganeshmekala608_db_user:Ganesh%40143@cluster0.vfipasx.mongodb.net/"
+MONGO_URI = "mongodb+srv://bhavyasree3012:Bhavyasree1234@cluster0.zx7ka0h.mongodb.net/"
 client = MongoClient(MONGO_URI)
 db = client['chat_db']
 
