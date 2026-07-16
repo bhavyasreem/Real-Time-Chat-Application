@@ -3,7 +3,7 @@ import datetime
 import re
 
 # Connect to MongoDB Atlas using the provided connection string
-MONGO_URI = "mongodb+srv://bhavyasree3012:Bhavyasree1234@cluster0.zx7ka0h.mongodb.net/"
+MONGO_URI = ""
 client = MongoClient(MONGO_URI)
 db = client['chat_db']  # Custom database name
 
